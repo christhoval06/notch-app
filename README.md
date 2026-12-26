@@ -1,199 +1,118 @@
-# NOTCH 🔒
-### Private Intimacy Tracker | Rastreador de Intimidad
+# NOTCH
 
-![Flutter](https://img.shields.io/badge/Flutter-3.0%2B-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-3.0%2B-0175C2?style=for-the-badge&logo=dart&logoColor=white)
-![Hive](https://img.shields.io/badge/Hive-NoSQL-FFA000?style=for-the-badge&logo=firebase&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-iOS%20%7C%20Android-lightgrey?style=for-the-badge)
+### Diario íntimo privado · Private intimacy tracker
 
-**NOTCH** es una aplicación móvil desarrollada en Flutter diseñada para el registro privado y seguro de la actividad sexual (Quantified Self). 
+NOTCH es una aplicación Flutter para personas adultas que quieren llevar un registro de su vida íntima. Guarda encuentros, parejas y controles de salud en el dispositivo, con interfaz oscura y traducciones al español y al inglés.
 
-El objetivo es ofrecer una herramienta discreta, con una interfaz "Dark Mode" elegante y masculina, donde la **privacidad es la prioridad absoluta**. Los datos nunca salen del dispositivo.
+El proyecto incluye la app para iOS y Android, un acompañante para Apple Watch, una vista previa de App Clip y una landing web. La versión de referencia está en [pubspec.yaml](pubspec.yaml).
 
----
+## Funciones
 
-## 📱 Capturas de Pantalla (Screenshots)
+- **Registro de encuentros:** pareja o alias, fecha, notas, estado de ánimo, etiquetas, valoración, orgasmos y uso de protección.
+- **Calendario y análisis:** historial, mapas de actividad, estadísticas e insights sobre los registros.
+- **Black Book:** perfiles de parejas con notas y avatares.
+- **Health Passport:** fechas, tipos y resultados de pruebas, con recordatorios locales de chequeo sujetos a los permisos del dispositivo.
+- **Progreso personal:** niveles, XP, retos, logros, temporadas y seguimiento de abstinencia.
+- **Control de acceso:** PIN, biometría compatible, PIN de señuelo para abrir una lista de tareas y PIN opcional de borrado de datos privados.
+- **Gestión de datos:** copias de seguridad `.notch`, restauración y exportación de informes PDF.
 
-| Autenticación | Calendario (Home) | Nueva Muesca | Estadísticas |
+Según [MONETIZATION.md](MONETIZATION.md), el modelo previsto es una descarga de pago único con precio base de USD 1.99, sin suscripciones ni compras dentro de la app. Todas las funciones están incluidas; el modo Lite está desactivado. El precio efectivo y su disponibilidad dependen de la configuración de cada tienda.
+
+## Capturas
+
+| Calendario | Nuevo registro | Black Book | Insights |
 |:---:|:---:|:---:|:---:|
-| <img src="assets/screenshots/auth.png" width="200"/> | <img src="assets/screenshots/home.png" width="200"/> | <img src="assets/screenshots/add.png" width="200"/> | <img src="assets/screenshots/stats.png" width="200"/> |
+| <img src="assets/screens/s5.png" width="200" alt="Calendario de actividad" /> | <img src="assets/screens/s6.png" width="200" alt="Formulario de registro" /> | <img src="assets/screens/s8.png" width="200" alt="Perfiles de parejas" /> | <img src="assets/screens/s13.png" width="200" alt="Insights personales" /> |
 
-*(Nota: Reemplaza estas rutas con tus imágenes reales en la carpeta assets)*
+## Apple Watch y App Clip
 
----
+El acompañante requiere **watchOS 10 o posterior** y un iPhone con NOTCH. Muestra el tiempo de abstinencia, nivel/XP y estadísticas mensuales. Puedes elegir y ordenar sus tarjetas desde **Ajustes → Apple Watch** en el iPhone.
 
-## ✨ Características Principales
+También permite añadir registros desde el reloj. Los registros sin conexión quedan en cola hasta que la app abierta y desbloqueada en el iPhone confirma que los guardó. El reloj conserva un panel en caché; bloquear el teléfono no borra ese panel. Consulta los detalles de sincronización, privacidad y pruebas pendientes en [docs/apple-watch.md](docs/apple-watch.md).
 
-### 🔒 Privacidad y Seguridad Extrema
-*   **Biometría:** Acceso rápido mediante FaceID o Huella Digital.
-*   **🕵️‍♂️ Modo Pánico (Decoy System):** Configura dos PINs.
-    *   **PIN Real:** Abre NOTCH y tus datos privados.
-    *   **PIN Pánico:** Abre una **interfaz falsa** totalmente funcional (una lista de tareas aburrida). Ideal para situaciones comprometidas donde te ves obligado a desbloquear la app.
+El **App Clip requiere iOS 17 o posterior**. Ofrece una vista previa con datos ficticios en memoria y un botón para abrir la ficha de NOTCH en App Store. No guarda registros personales ni sincroniza el reloj. Consulta [docs/app-clip.md](docs/app-clip.md) para compilarlo y configurar su publicación.
 
-### 📝 Registro Detallado
-*   **Datos Clave:** Nombre de pareja, fecha, notas y contador de orgasmos.
-*   **🛡️ Salud Sexual:** Registro de uso de protección (Safe/Unsafe) con indicadores visuales.
-*   **🏷️ Tags Inteligentes:** Etiquetas (Oral, Kinky, Viaje...) con traducción automática Inglés/Español.
-*   **😎 Mood Tracker:** Selección de emojis para registrar el estado de ánimo.
-*   **⭐ Gamificación:** Sistema de calificación (1-10) con feedback visual por colores.
+## Privacidad y datos
 
-### 📊 Análisis
-*   **Calendario Interactivo:** Visualización de actividad mensual.
-*   **Estadísticas:** Gráficos de barras (`fl_chart`) para analizar rendimiento y preferencias.
+No necesitas una cuenta en línea para usar las funciones principales. La app guarda sus registros en Hive local y las credenciales de acceso mediante `flutter_secure_storage`. La biometría la gestiona el sistema operativo.
 
----
+Las copias de seguridad y los PDF salen del dispositivo cuando eliges compartirlos o guardarlos en otro destino. El acompañante también transfiere datos al Apple Watch enlazado, incluidos resúmenes y sugerencias de parejas. Un reloj desconectado recibe los cambios de acceso o borrado cuando vuelve a comunicarse con el teléfono.
 
-## 🛠️ Stack Tecnológico
+El backup utiliza AES con una clave incluida en la aplicación; no ofrece una contraseña personal. No se debe confundir el bloqueo por PIN con el cifrado de toda la base de datos. La restauración reemplaza encuentros, parejas y controles de salud, y limpia el progreso almacenado; no es una copia completa de todos los ajustes y archivos de la app.
 
-*   **Core:** [Flutter](https://flutter.dev/) & Dart.
-*   **Base de Datos:** [Hive](https://docs.hivedb.dev/) (NoSQL local de alto rendimiento).
-*   **Seguridad:** 
-    *   `local_auth` (Biometría).
-    *   `flutter_secure_storage` (Encriptación de PINs en Keychain/Keystore).
-*   **UI/UX:** 
-    *   `flutter_form_builder` (Formularios avanzados).
-    *   `fl_chart` (Gráficos).
-    *   `table_calendar`.
-*   **Utils:** `intl`, `uuid`, `google_fonts`.
+Conserva tus respaldos antes de desinstalar la app o borrar sus datos. NOTCH es una herramienta de registro personal y no sustituye la orientación médica profesional. La política del proyecto está en [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
 
----
+## Desarrollo local
 
-## 🚀 Instalación y Configuración
+Necesitas Flutter con **Dart compatible con `^3.10.1`**, según `pubspec.yaml`. Para iOS, Apple Watch y App Clip también necesitas macOS y Xcode; para Android, el SDK de Android.
 
-Sigue estos pasos para correr el proyecto en tu máquina local:
+Desde la raíz del repositorio:
 
-1.  **Clonar el repositorio:**
-    ```bash
-    git clone https://github.com/tu-usuario/notch_app.git
-    cd notch_app
-    ```
+```sh
+flutter pub get
+flutter gen-l10n
+flutter run
+```
 
-2.  **Instalar dependencias:**
-    ```bash
-    flutter pub get
-    ```
+Los adaptadores de Hive generados se incluyen en el repositorio. Si modificas los modelos, regénéralos:
 
-3.  **Generar adaptadores de Hive:**
-    Como usamos Hive con generación de código para los modelos, es necesario ejecutar:
-    ```bash
-    dart run build_runner build --delete-conflicting-outputs
-    ```
+```sh
+dart run build_runner build --delete-conflicting-outputs
+```
 
-4.  **Ejecutar la App:**
-    ```bash
-    flutter run
-    ```
+Para ejecutar los targets de Apple Watch o App Clip, abre `ios/Runner.xcworkspace` y sigue sus guías. La app principal admite iOS 15 o posterior.
 
----
+### Landing web
 
-## 📂 Estructura del Proyecto
+El target web muestra la landing de producto. No inicia la base de datos ni la autenticación de la app móvil.
+
+```sh
+flutter run -d chrome -t lib/main_landing.dart
+flutter build web --release -t lib/main_landing.dart
+```
+
+El resultado queda en `build/web`. Consulta [web/README.md](web/README.md) para configurar el enlace a la tienda y el despliegue.
+
+## Estructura
 
 ```text
 lib/
-├── main.dart             # Punto de entrada y configuración de Hive
-├── core/                 # Configuraciones globales
-├── models/
-│   ├── encounter.dart    # Modelo de datos (Hive Object)
-│   └── encounter.g.dart  # Adaptador generado automáticamente
-├── screens/
-│   ├── auth_screen.dart      # Pantalla de bloqueo biométrico
-│   ├── home_screen.dart      # Dashboard y Calendario
-│   ├── add_entry_screen.dart # Formulario de registro
-│   └── stats_screen.dart     # Gráficas y reportes
-└── utils/
-    └── translations.dart     # Gestión de textos ES/EN
+├── main.dart                 # App móvil; en web abre la landing
+├── main_landing.dart         # Entrada independiente para la landing
+├── main_app_clip.dart        # Vista previa de App Clip
+├── core/                     # Tema, widgets, constantes, sesión y utilidades
+├── data/
+│   ├── hive/                 # Inicialización y nombres de boxes
+│   ├── models/               # Modelos y adaptadores de persistencia
+│   └── repositories/         # Acceso a datos
+├── features/                 # Flujos, páginas, widgets, estado y servicios
+└── l10n/                     # Textos ES/EN y localizaciones generadas
 ```
 
----
+El stack incluye Hive, `local_auth`, `flutter_secure_storage`, `table_calendar`, `fl_chart`, notificaciones locales, `encrypt`, `share_plus` y herramientas de generación de PDF. Las fuentes se incluyen en `assets/fonts`.
 
-## 🎨 Gestión de Assets (Iconos & Splash)
+## Validación y contribuciones
 
-Este proyecto utiliza generadores automáticos para manejar los iconos de la app y la pantalla de carga (Splash Screen) nativa, evitando la configuración manual en Android/iOS.
+```sh
+flutter analyze
+flutter test
+```
 
-### Configuración
-El archivo `pubspec.yaml` contiene las configuraciones bajo `flutter_launcher_icons` y `flutter_native_splash`.
-*   **Imagen fuente:** `assets/icon.png` (Recomendado 1024x1024px).
-*   **Color de fondo:** `#121212` (Dark Mode).
+Para las comprobaciones nativas del acompañante, consulta [docs/apple-watch.md](docs/apple-watch.md). El [informe de la versión propuesta 1.1.0](docs/releases/1.1.0-release-guide.md) documenta fallos de tests preexistentes y verificaciones de publicación pendientes; sus resultados corresponden a la revisión indicada en ese archivo.
 
-### Comandos de Generación
-Si cambias el archivo `assets/icon.png`, ejecuta estos comandos para actualizar todos los recursos nativos:
+Sigue las reglas de [AGENTS.md](AGENTS.md): archivos Dart de hasta 150 líneas, widgets separados por responsabilidad, acceso a datos mediante repositorios, colores del tema y textos de interfaz en los archivos ARB de ambos idiomas. Incluye las comprobaciones relevantes al abrir un pull request.
 
-```bash
-# 1. Generar iconos para Android e iOS
+## Iconos, splash y publicación
+
+La imagen fuente es `assets/icon.png`. Después de modificarla:
+
+```sh
 dart run flutter_launcher_icons
-
-# 2. Generar Splash Screen nativo (Pantalla de carga)
 dart run flutter_native_splash:create
 ```
----
 
-## 🆔 Identificación de la App
+El identificador de la app principal es `dev.christhoval.apps.notch`. Los targets de Watch y App Clip tienen identificadores propios y se incluyen en el archivo de distribución de Runner.
 
-Para cambiar el nombre visible o el identificador único (Bundle ID) sin editar archivos nativos manualmente, usamos la herramienta global `rename`.
-
-### Comandos de Configuración
-
-```bash
-# 1. Instalar herramienta (solo una vez)
-flutter pub global activate rename
-
-# 2. Cambiar Nombre Visible (Debajo del icono)
-rename setAppName --targets ios,android --value "NOTCH"
-
-# 3. Cambiar Bundle ID (Identificador único en Tiendas)
-# Formato recomendado: com.tuorganizacion.notch
-rename setBundleId --targets ios,android --value "com.tudominio.notch"
-```
-
-
-## 🔮 Roadmap & Funciones a Futuro
-
-Nuestra visión es convertir NOTCH en el estándar de privacidad y salud masculina.
-
-### ✅ Completado
-- [x] **Core:** Base de datos local y estructura segura.
-- [x] **Modo Pánico:** Interfaz de señuelo (Decoy) con PIN falso.
-- [x] **Salud Sexual:** Registro de protección (Safe/Unsafe).
-- [x] **UX Premium:** Feedback háptico en sliders y botones.
-- [x] **Internacionalización:** Tags y textos en ES/EN.
-
-### 🚧 En Desarrollo / Futuras Versiones
-- [ ] **🏥 Health Passport:**
-    - Registro de fechas de pruebas ITS/ETS.
-    - Recordatorios automáticos para chequeos periódicos.
-- [ ] **📒 Black Book (CRM de Parejas):**
-    - Perfiles individuales por pareja.
-    - Notas privadas (gustos, cumpleaños, historial).
-- [ ] **💣 Kill Switch (Autodestrucción):**
-    - Un tercer código de seguridad que, al introducirse, borra permanentemente toda la base de datos local y resetea la app.
-- [ ] **🏆 Gamificación y Logros:**
-    - Medallas desbloqueables (ej. "The Sprinter", "Safe Player", "Legend").
-- [ ] **📈 Insights Avanzados:**
-    - Algoritmos de correlación (ej. "¿Qué día de la semana tienes mejores calificaciones?").
-- [ ] **☁️ Backup Encriptado:**
-    - Exportación de datos a archivo AES/JSON para migración de dispositivo.
-
----
-
-## ⚠️ Aviso de Privacidad
-
-NOTCH está diseñada bajo el principio de **Privacidad Local**.
-*   Todos los datos residen en el almacenamiento interno de tu teléfono.
-*   Si eliminas la aplicación sin hacer un respaldo manual (futura función), los datos se perderán.
-*   **No hay servidores.** Tus datos son tuyos y de nadie más.
-
----
-
-## 🤝 Contribución
-
-Las contribuciones son bienvenidas.
-
-1.  Haz un Fork del proyecto.
-2.  Crea tu rama (`git checkout -b feature/AmazingFeature`).
-3.  Haz Commit de tus cambios (`git commit -m 'Add some AmazingFeature'`).
-4.  Haz Push a la rama (`git push origin feature/AmazingFeature`).
-5.  Abre un Pull Request.
-
----
-
-**Desarrollado con ❤️ y privacidad.**
+- [Ficha y textos para tiendas en español e inglés](STORE_ENTRY_ES_EN.md)
+- [Guía de la versión propuesta 1.1.0](docs/releases/1.1.0-release-guide.md)
+- [Configuración de monetización](MONETIZATION.md)
