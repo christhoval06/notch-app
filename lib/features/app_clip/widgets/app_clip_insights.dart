@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/core/widgets/stats_summary_card.dart';
 import 'package:notch_app/features/app_clip/services/app_clip_sample_data.dart';
 import 'package:notch_app/l10n/app_localizations.dart';

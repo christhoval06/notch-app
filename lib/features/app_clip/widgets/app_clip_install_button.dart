@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:notch_app/core/constants/app_clip_config.dart';
 import 'package:notch_app/core/constants/app_store_config.dart';

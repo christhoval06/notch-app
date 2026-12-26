@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/core/constants/app_routes.dart';
 import 'package:notch_app/features/watch_companion/presentation/pages/watch_settings_page.dart';
 import 'package:notch_app/features/landing/presentation/pages/landing_page.dart';

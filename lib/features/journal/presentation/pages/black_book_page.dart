@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:notch_app/l10n/app_localizations.dart';
 import 'package:notch_app/data/models/encounter.dart';
@@ -71,7 +71,7 @@ class BlackBookScreen extends StatelessWidget {
                     avatarType: AvatarType.initial,
                     avatarContent: Colors
                         .primaries[name.hashCode % Colors.primaries.length]
-                        .value
+                        .toARGB32()
                         .toString(),
                   );
 
@@ -108,7 +108,7 @@ class BlackBookScreen extends StatelessWidget {
                         id: const Uuid().v4(),
                         name: name,
                         avatarType: AvatarType.initial,
-                        avatarContent: randomColor.value.toString(),
+                        avatarContent: randomColor.toARGB32().toString(),
                       );
                       partnerBox.add(partnerProfile!);
                     }

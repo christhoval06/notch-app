@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/core/utils/achievement_localization.dart';
 import 'package:notch_app/data/models/global_progress.dart';
 import 'package:notch_app/data/models/monthly_progress.dart';

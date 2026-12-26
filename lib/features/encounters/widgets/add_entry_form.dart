@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:notch_app/features/encounters/widgets/add_entry_mood_field.dart';
 import 'package:notch_app/features/encounters/widgets/add_entry_orgasm_count_field.dart';

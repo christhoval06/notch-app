@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/data/models/encounter.dart';
 import 'package:notch_app/features/insights/widgets/calendar_encounter_header.dart';
 import 'package:notch_app/features/insights/widgets/calendar_encounter_meta.dart';

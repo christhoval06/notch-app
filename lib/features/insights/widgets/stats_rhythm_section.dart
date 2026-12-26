@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/data/models/encounter.dart';
 import 'package:notch_app/features/insights/services/stats_editorial_models.dart';
 import 'package:notch_app/features/insights/services/stats_rhythm_copy_service.dart';

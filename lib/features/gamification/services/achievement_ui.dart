@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/features/gamification/services/achievement_gradient_service.dart';
 
 enum AchievementCategory { health, activity, exploration, tier }

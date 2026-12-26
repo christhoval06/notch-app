@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/core/widgets/content_section.dart';
 import 'package:notch_app/features/landing/state/landing_section.dart';
 import 'package:notch_app/features/landing/widgets/landing_foundation_card.dart';

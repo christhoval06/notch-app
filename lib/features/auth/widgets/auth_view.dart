@@ -1,6 +1,6 @@
 import 'package:notch_app/core/session/app_access_session.dart';
 import 'package:notch_app/features/auth/presentation/auth_kill_switch_feedback.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:local_auth/local_auth.dart';

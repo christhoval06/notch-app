@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/features/gamification/presentation/pages/trophy_room_page.dart';
 import 'package:notch_app/features/insights/widgets/calendar_view.dart';
 import 'package:notch_app/features/journal/presentation/pages/black_book_page.dart';

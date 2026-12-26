@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/features/insights/services/insights_view_model.dart';
 
 class InsightsHero extends StatelessWidget {

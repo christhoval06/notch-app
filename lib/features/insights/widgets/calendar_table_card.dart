@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/data/models/encounter.dart';
+import 'package:notch_app/features/insights/widgets/calendar_month_header.dart';
 import 'package:table_calendar/table_calendar.dart';
 
-class CalendarTableCard extends StatelessWidget {
+class CalendarTableCard extends StatefulWidget {
   const CalendarTableCard({
     super.key,
     required this.localeCode,
@@ -25,6 +26,14 @@ class CalendarTableCard extends StatelessWidget {
   final void Function(DateTime focusedDay) onPageChanged;
 
   @override
+  State<CalendarTableCard> createState() => _CalendarTableCardState();
+}
+
+class _CalendarTableCardState extends State<CalendarTableCard> {
+  static const _pageDuration = Duration(milliseconds: 300);
+  PageController? _pages;
+
+  @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Container(
@@ -34,12 +43,12 @@ class CalendarTableCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: TableCalendar<Encounter>(
-        locale: localeCode,
+        locale: widget.localeCode,
         firstDay: DateTime.utc(2020, 1, 1),
         lastDay: DateTime.utc(2030, 12, 31),
-        focusedDay: focusedDay,
-        calendarFormat: calendarFormat,
-        selectedDayPredicate: (day) => isSameDay(selectedDay, day),
+        focusedDay: widget.focusedDay,
+        calendarFormat: widget.calendarFormat,
+        selectedDayPredicate: (day) => isSameDay(widget.selectedDay, day),
         calendarStyle: CalendarStyle(
           defaultTextStyle: TextStyle(color: scheme.onSurface),
           weekendTextStyle: TextStyle(color: scheme.onSurfaceVariant),
@@ -56,17 +65,30 @@ class CalendarTableCard extends StatelessWidget {
             shape: BoxShape.circle,
           ),
         ),
-        headerStyle: HeaderStyle(
+        headerStyle: const HeaderStyle(
           formatButtonVisible: false,
-          titleCentered: true,
-          titleTextStyle: TextStyle(color: scheme.onSurface, fontSize: 18),
-          leftChevronIcon: Icon(Icons.chevron_left, color: scheme.onSurface),
-          rightChevronIcon: Icon(Icons.chevron_right, color: scheme.onSurface),
+          leftChevronVisible: false,
+          rightChevronVisible: false,
         ),
-        eventLoader: eventLoader,
-        onDaySelected: onDaySelected,
-        onFormatChanged: onFormatChanged,
-        onPageChanged: onPageChanged,
+        calendarBuilders: CalendarBuilders(
+          headerTitleBuilder: (context, month) => CalendarMonthHeader(
+            month: month,
+            localeCode: widget.localeCode,
+            onPrevious: () => _pages?.previousPage(
+              duration: _pageDuration,
+              curve: Curves.easeOut,
+            ),
+            onNext: () => _pages?.nextPage(
+              duration: _pageDuration,
+              curve: Curves.easeOut,
+            ),
+          ),
+        ),
+        onCalendarCreated: (controller) => _pages = controller,
+        eventLoader: widget.eventLoader,
+        onDaySelected: widget.onDaySelected,
+        onFormatChanged: widget.onFormatChanged,
+        onPageChanged: widget.onPageChanged,
       ),
     );
   }

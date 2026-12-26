@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'pin_pad_button.dart';
 
@@ -31,7 +31,7 @@ class PinDots extends StatelessWidget {
             boxShadow: index < length
                 ? [
                     BoxShadow(
-                      color: activeColor.withOpacity(0.4),
+                      color: activeColor.withValues(alpha: 0.4),
                       blurRadius: 10,
                     ),
                   ]

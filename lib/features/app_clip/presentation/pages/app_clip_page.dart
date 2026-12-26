@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/features/app_clip/services/app_clip_sample_data.dart';
 import 'package:notch_app/features/app_clip/widgets/app_clip_insights.dart';
 import 'package:notch_app/features/app_clip/widgets/app_clip_install_button.dart';

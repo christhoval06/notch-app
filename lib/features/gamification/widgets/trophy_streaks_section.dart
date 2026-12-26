@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/core/utils/gamification_engine.dart';
 import 'package:notch_app/features/gamification/widgets/trophy_current_streak_display.dart';
 import 'package:notch_app/features/gamification/widgets/trophy_milestone_progress.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/data/repositories/encounter_repository.dart';
 import 'package:notch_app/data/repositories/monthly_progress_repository.dart';
 import 'package:notch_app/features/insights/services/stats_models.dart';
