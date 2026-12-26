@@ -2762,14 +2762,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get landingAnswerTwo =>
-      'Your records are stored locally, so deleting the app can remove them. Export an encrypted backup before deleting the app or changing phones, and keep the backup and password somewhere safe.';
+      'Your records are stored locally, so deleting the app can remove them. Export an encrypted backup before deleting the app or changing phones, and store the file somewhere only you can access. Backups do not have a personal password.';
 
   @override
   String get landingFaqThree => 'Can anyone see my data or analytics?';
 
   @override
   String get landingAnswerThree =>
-      'NOTCH calculates your insights on your device and does not send your journal to a NOTCH server. You control any files you choose to export or share. Protect your device and your backup password.';
+      'NOTCH calculates your insights on your device and does not send your journal to a NOTCH server. You control any files you choose to export or share. Protect your device and keep your backup files private.';
 
   @override
   String get landingFaqFour => 'How does the Kill Switch work?';
@@ -2783,7 +2783,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get landingAnswerFive =>
-      'Yes. Export a password-protected backup from Data & Backup, transfer it securely, then restore it in NOTCH on your new device using the same password.';
+      'Yes. Export an encrypted backup from Data & Backup, transfer it securely, then restore it in NOTCH on your new device. Restoring replaces the records on that device and resets your progress. Backups do not have a personal password, so keep the file private.';
 
   @override
   String get landingCtaTitle => 'Reclaim Your Intimate Privacy Today.';

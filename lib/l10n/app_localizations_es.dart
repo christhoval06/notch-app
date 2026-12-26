@@ -2789,14 +2789,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get landingAnswerTwo =>
-      'Tus registros se guardan localmente, por lo que eliminar la app puede borrarlos. Exporta una copia cifrada antes de eliminar la app o cambiar de teléfono y guarda el archivo y la contraseña en un lugar seguro.';
+      'Tus registros se guardan localmente, por lo que eliminar la app puede borrarlos. Exporta una copia cifrada antes de eliminar la app o cambiar de teléfono y guarda el archivo donde solo tú puedas acceder. Las copias no tienen una contraseña personal.';
 
   @override
   String get landingFaqThree => '¿Alguien puede ver mis datos o estadísticas?';
 
   @override
   String get landingAnswerThree =>
-      'NOTCH calcula la información en tu dispositivo y no envía tu diario a un servidor de NOTCH. Tú controlas los archivos que decides exportar o compartir. Protege tu dispositivo y la contraseña de tus copias.';
+      'NOTCH calcula la información en tu dispositivo y no envía tu diario a un servidor de NOTCH. Tú controlas los archivos que decides exportar o compartir. Protege tu dispositivo y mantén privadas tus copias de seguridad.';
 
   @override
   String get landingFaqFour => '¿Cómo funciona el borrado de emergencia?';
@@ -2810,7 +2810,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get landingAnswerFive =>
-      'Sí. Exporta una copia protegida por contraseña desde Datos y copias de seguridad, transfiérela de forma segura y restáurala en NOTCH en tu nuevo dispositivo con la misma contraseña.';
+      'Sí. Exporta una copia cifrada desde Datos y copias de seguridad, transfiérela de forma segura y restáurala en NOTCH en tu nuevo dispositivo. Al restaurar se reemplazan los registros de ese dispositivo y se reinicia tu progreso. Las copias no tienen una contraseña personal, así que mantén el archivo en privado.';
 
   @override
   String get landingCtaTitle => 'Recupera hoy la privacidad de tu vida íntima.';

@@ -4859,7 +4859,7 @@ abstract class AppLocalizations {
   /// No description provided for @landingAnswerTwo.
   ///
   /// In en, this message translates to:
-  /// **'Your records are stored locally, so deleting the app can remove them. Export an encrypted backup before deleting the app or changing phones, and keep the backup and password somewhere safe.'**
+  /// **'Your records are stored locally, so deleting the app can remove them. Export an encrypted backup before deleting the app or changing phones, and store the file somewhere only you can access. Backups do not have a personal password.'**
   String get landingAnswerTwo;
 
   /// No description provided for @landingFaqThree.
@@ -4871,7 +4871,7 @@ abstract class AppLocalizations {
   /// No description provided for @landingAnswerThree.
   ///
   /// In en, this message translates to:
-  /// **'NOTCH calculates your insights on your device and does not send your journal to a NOTCH server. You control any files you choose to export or share. Protect your device and your backup password.'**
+  /// **'NOTCH calculates your insights on your device and does not send your journal to a NOTCH server. You control any files you choose to export or share. Protect your device and keep your backup files private.'**
   String get landingAnswerThree;
 
   /// No description provided for @landingFaqFour.
@@ -4895,7 +4895,7 @@ abstract class AppLocalizations {
   /// No description provided for @landingAnswerFive.
   ///
   /// In en, this message translates to:
-  /// **'Yes. Export a password-protected backup from Data & Backup, transfer it securely, then restore it in NOTCH on your new device using the same password.'**
+  /// **'Yes. Export an encrypted backup from Data & Backup, transfer it securely, then restore it in NOTCH on your new device. Restoring replaces the records on that device and resets your progress. Backups do not have a personal password, so keep the file private.'**
   String get landingAnswerFive;
 
   /// No description provided for @landingCtaTitle.
