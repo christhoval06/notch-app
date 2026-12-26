@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/l10n/app_localizations.dart';
 import 'package:notch_app/data/repositories/encounter_repository.dart';
 import 'package:notch_app/data/repositories/health_log_repository.dart';

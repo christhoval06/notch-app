@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/core/constants/feature_flags.dart';
 import 'package:notch_app/data/models/encounter.dart';
 import 'package:notch_app/data/models/global_progress.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:notch_app/core/app/landing_app.dart';
 import 'package:notch_app/features/landing/widgets/landing_phone.dart';

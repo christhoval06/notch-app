@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/features/auth/presentation/pages/auth_page.dart';
 import 'package:notch_app/features/onboarding/services/onboarding_completion_service.dart';
 import 'package:notch_app/features/onboarding/services/onboarding_slide_content_service.dart';

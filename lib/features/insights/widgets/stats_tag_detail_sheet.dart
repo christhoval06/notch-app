@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/core/utils/translations.dart';
 import 'package:notch_app/core/widgets/professional_bottom_sheet.dart';
 import 'package:notch_app/features/insights/services/stats_editorial_models.dart';

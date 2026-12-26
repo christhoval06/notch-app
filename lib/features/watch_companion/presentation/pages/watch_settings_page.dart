@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/features/watch_companion/state/watch_layout_controller.dart';
 import 'package:notch_app/features/watch_companion/widgets/watch_card_settings_content.dart';
 import 'package:notch_app/l10n/app_localizations.dart';

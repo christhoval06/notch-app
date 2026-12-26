@@ -1,5 +1,5 @@
 import 'package:notch_app/core/session/app_access_session.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:notch_app/main.dart';
 import 'package:notch_app/features/auth/presentation/pages/auth_page.dart';

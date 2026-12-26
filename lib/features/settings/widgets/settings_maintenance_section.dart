@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/core/theme/color_scheme_semantics.dart';
 import 'package:notch_app/features/settings/widgets/settings_section_header.dart';
 import 'package:notch_app/features/settings/widgets/settings_tile.dart';

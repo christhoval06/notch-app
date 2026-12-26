@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/features/gamification/widgets/share_preview_rank_hero.dart';
 import 'package:notch_app/features/gamification/widgets/share_preview_stat_row.dart';
 import 'package:notch_app/l10n/app_localizations.dart';

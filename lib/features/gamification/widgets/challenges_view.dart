@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/data/repositories/encounter_repository.dart';
 import 'package:notch_app/features/gamification/services/challenge_service.dart';
 import 'package:notch_app/features/gamification/widgets/challenges_content.dart';

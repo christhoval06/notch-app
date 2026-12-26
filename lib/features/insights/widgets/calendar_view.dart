@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:notch_app/data/models/encounter.dart';
 import 'package:notch_app/features/home/widgets/abstinence_counter_card.dart';

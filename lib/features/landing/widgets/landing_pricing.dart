@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/core/widgets/content_section.dart';
 import 'package:notch_app/core/widgets/tonal_panel.dart';
 import 'package:notch_app/features/landing/services/landing_link_service.dart';

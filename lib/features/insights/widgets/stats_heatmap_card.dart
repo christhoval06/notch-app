@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/data/models/encounter.dart';
 import 'package:notch_app/features/insights/services/stats_heatmap_day_summary_service.dart';
 import 'package:notch_app/features/insights/services/stats_heatmap_style_service.dart';

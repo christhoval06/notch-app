@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:notch_app/features/encounters/presentation/pages/add_entry_page.dart';
 import 'package:notch_app/features/home/services/home_tab_config.dart';
