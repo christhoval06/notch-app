@@ -55,7 +55,6 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "15323D57E8A0E54C63CFEC44"
             BuildableName = "NotchWatch.app"
-            BlueprintName = "NotchWatch"
             ReferencedContainer = "container:Runner.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -72,7 +71,6 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "15323D57E8A0E54C63CFEC44"
             BuildableName = "NotchWatch.app"
-            BlueprintName = "NotchWatch"
             ReferencedContainer = "container:Runner.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

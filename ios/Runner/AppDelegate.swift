@@ -2,56 +2,66 @@ import Flutter
 import UIKit
 
 @main
-@objc class AppDelegate: FlutterAppDelegate {
-    
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
     private let watchBridge = WatchBridgeRetry<WatchPlatformBridge>()
+    private var messenger: FlutterBinaryMessenger?
 
-    var privacyProtectionWindow: UIWindow?
-    
     override func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
-        GeneratedPluginRegistrant.register(with: self)
-        attachWatchBridge()
         NotificationCenter.default.addObserver(self, selector: #selector(attachWatchBridge),
             name: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(appWillResignActive), name: UIApplication.willResignActiveNotification, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(appDidBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(attachWatchBridge),
+            name: UIApplication.didBecomeActiveNotification, object: nil)
         return super.application(application, didFinishLaunchingWithOptions: launchOptions)
     }
-    
-    @objc private func attachWatchBridge() {
-        guard let controller = window?.rootViewController as? FlutterViewController else { return }
-        _ = watchBridge.resolve { try WatchPlatformBridge(messenger: controller.binaryMessenger) }
+
+    // With the scene life cycle, the engine only exists once the storyboard's
+    // FlutterViewController loads, so plugins and channels are registered here.
+    func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+        GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+        messenger = engineBridge.applicationRegistrar.messenger()
+        attachWatchBridge()
     }
 
-    @objc func appWillResignActive() {
-        guard privacyProtectionWindow == nil else { return }
-        
-        privacyProtectionWindow = UIWindow(frame: UIScreen.main.bounds)
-        
-        
-        let vc = UIViewController()
-        
-        vc.view.backgroundColor = UIColor(red: 18/255, green: 18/255, blue: 18/255, alpha: 1.0) // #121212
-        
-        
+    @objc private func attachWatchBridge() {
+        guard let messenger else { return }
+        _ = watchBridge.resolve { try WatchPlatformBridge(messenger: messenger) }
+    }
+}
+
+class SceneDelegate: FlutterSceneDelegate {
+    private var privacyProtectionWindow: UIWindow?
+
+    override func sceneWillResignActive(_ scene: UIScene) {
+        super.sceneWillResignActive(scene)
+        showPrivacyProtection(in: scene)
+    }
+
+    override func sceneDidBecomeActive(_ scene: UIScene) {
+        super.sceneDidBecomeActive(scene)
+        privacyProtectionWindow?.isHidden = true
+        privacyProtectionWindow = nil
+    }
+
+    private func showPrivacyProtection(in scene: UIScene) {
+        guard privacyProtectionWindow == nil, let windowScene = scene as? UIWindowScene else { return }
+
+        let controller = UIViewController()
+        controller.view.backgroundColor = UIColor(red: 18/255, green: 18/255, blue: 18/255, alpha: 1.0) // #121212
         if let logo = UIImage(named: "LaunchImage") {
             let imageView = UIImageView(image: logo)
             imageView.contentMode = .scaleAspectFit
-            vc.view.addSubview(imageView)
-            imageView.center = vc.view.center
+            controller.view.addSubview(imageView)
+            imageView.center = controller.view.center
         }
-        
-        privacyProtectionWindow?.rootViewController = vc
-        privacyProtectionWindow?.windowLevel = .alert + 1
-        privacyProtectionWindow?.makeKeyAndVisible()
-    }
-    
-    @objc func appDidBecomeActive() {
-        attachWatchBridge()
-        privacyProtectionWindow?.isHidden = true
-        privacyProtectionWindow = nil
+
+        let window = UIWindow(windowScene: windowScene)
+        window.rootViewController = controller
+        window.windowLevel = .alert + 1
+        // Shown without becoming key, so plugins keep presenting from the app's window.
+        window.isHidden = false
+        privacyProtectionWindow = window
     }
 }
