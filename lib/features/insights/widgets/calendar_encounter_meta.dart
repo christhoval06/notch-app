@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/core/theme/color_scheme_semantics.dart';
 import 'package:notch_app/data/models/encounter.dart';
 import 'package:notch_app/l10n/app_localizations.dart';
@@ -12,17 +12,16 @@ class CalendarEncounterMeta extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
-    final protectionColor = encounter.protected ? scheme.tertiary : scheme.error;
+    final protectionColor = encounter.protected
+        ? scheme.tertiary
+        : scheme.error;
     return Row(
       children: [
         Icon(Icons.bolt, size: 14, color: scheme.warning),
         const SizedBox(width: 4),
         Text(
           '${encounter.orgasmCount} ${l10n.orgasms}',
-          style: TextStyle(
-            color: scheme.onSurfaceVariant,
-            fontSize: 13,
-          ),
+          style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
         ),
         const SizedBox(width: 15),
         Icon(

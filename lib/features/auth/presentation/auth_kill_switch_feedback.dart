@@ -1,6 +1,6 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:notch_app/features/auth/services/auth_kill_switch_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/l10n/app_localizations.dart';
 
 void showAuthKillSwitchFeedback(BuildContext context) {

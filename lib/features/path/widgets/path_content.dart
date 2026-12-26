@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/features/path/services/path_view_model_service.dart';
 import 'package:notch_app/features/path/widgets/path_node_row.dart';
 import 'package:notch_app/features/path/widgets/path_progress_painter.dart';

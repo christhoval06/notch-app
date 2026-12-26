@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/core/widgets/notch_bottom_bar.dart';
 import 'package:notch_app/l10n/app_localizations.dart';
 

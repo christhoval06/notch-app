@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CalendarTagChip extends StatelessWidget {
   const CalendarTagChip({super.key, required this.label});
@@ -16,10 +16,7 @@ class CalendarTagChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(
-          color: scheme.onSurfaceVariant,
-          fontSize: 10,
-        ),
+        style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 10),
       ),
     );
   }

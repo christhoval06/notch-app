@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/features/auth/widgets/pin_pad.dart';
 
 class AuthContent extends StatelessWidget {

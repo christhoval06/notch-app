@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/features/landing/services/landing_content_service.dart';
 import 'package:notch_app/features/landing/services/landing_link_service.dart';
 import 'package:notch_app/features/landing/state/landing_section.dart';

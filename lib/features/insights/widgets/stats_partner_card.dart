@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:notch_app/features/insights/services/stats_editorial_models.dart';
 import 'package:notch_app/features/insights/widgets/stats_partner_badge.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:notch_app/core/utils/analyzer_scoring_service.dart';
 import 'package:notch_app/data/models/encounter.dart';

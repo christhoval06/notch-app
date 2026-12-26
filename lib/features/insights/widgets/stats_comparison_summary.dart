@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/features/insights/services/stats_comparison_copy_service.dart';
 import 'package:notch_app/features/insights/services/stats_models.dart';
 import 'package:notch_app/l10n/app_localizations.dart';

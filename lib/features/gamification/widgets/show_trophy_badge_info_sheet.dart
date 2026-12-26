@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/features/gamification/widgets/trophy_badge_info_sheet.dart';
 
 Future<void> showTrophyBadgeInfoSheet(

@@ -3,8 +3,7 @@ import 'package:notch_app/core/router/app_router.dart';
 import 'package:notch_app/features/watch_companion/state/watch_companion_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:notch_app/core/app/landing_app.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:notch_app/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
@@ -72,12 +71,7 @@ class NotchApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         locale: locale,
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         theme: AppTheme.dark(),
         builder: (context, child) {
           return AppLifecycleObserver(child: child!);

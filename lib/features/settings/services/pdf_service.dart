@@ -86,7 +86,7 @@ class PdfService {
             pw.Divider(),
 
             // Tabla de Registros
-            pw.Table.fromTextArray(
+            pw.TableHelper.fromTextArray(
               context: context,
               headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold),
               headers: ['Fecha', 'Pareja', 'Rating', 'Safe', 'Tags'],

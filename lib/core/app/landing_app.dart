@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notch_app/core/constants/landing_config.dart';
 import 'package:notch_app/core/router/app_router.dart';
 import 'package:notch_app/core/theme/landing_theme.dart';

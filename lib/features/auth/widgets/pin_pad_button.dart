@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 class PinPadButton extends StatefulWidget {
@@ -29,7 +29,7 @@ class _PinPadButtonState extends State<PinPadButton> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final backgroundColor = _isPressed
-        ? scheme.onSurface.withOpacity(0.10)
+        ? scheme.onSurface.withValues(alpha: 0.10)
         : scheme.surface;
 
     return GestureDetector(
@@ -56,7 +56,7 @@ class _PinPadButtonState extends State<PinPadButton> {
                 ? null
                 : [
                     BoxShadow(
-                      color: scheme.shadow.withOpacity(0.08),
+                      color: scheme.shadow.withValues(alpha: 0.08),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
